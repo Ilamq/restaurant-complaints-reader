@@ -1,16 +1,32 @@
-# React + Vite
+# Restaurant Complaints: interactive lesson
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A2 Advanced, Unit 4, Lesson 2. A responsive slide reader with 17 slides and activities.
 
-Currently, two official plugins are available:
+Stack: React, plain CSS, Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run
 
-## React Compiler
+bash
+npm install
+npm run dev
+npm run build
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Structure
 
-## Expanding the ESLint configuration
+src/data/lesson.js all lesson content
+src/activities/ one component per slide type, registered in index.js
+src/components/ reader shell, navigation state, dialogue, speech
+public/img/ images taken from the lesson deck
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Design decisions
+
+- **Content separate from UI.** A new lesson is a new data file.
+- **One component for matching and group sort** (`SortBoard`). Matching is a sort with one item per group.
+- **Games built natively** instead of embedding third-party games, for consistent design and mobile behaviour.
+- **Tap and drag.** Cards work by tap, keyboard or drag and drop.
+- **Progress is kept** while moving between slides. The current slide is in the URL; the writing draft is saved in the browser.
+- Audio: uses the browser's speech synthesis, so voices differ between devices.
+
+## Features
+
+Dark reader layout with a slide list, matching the reference page. A restaurant-style bill on the last slide sums up activity scores, and vocabulary slides have a self-test mode. Previous and Next, slide list, arrow keys, swipe, full screen, progress bar, answer checking and reset.
