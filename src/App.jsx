@@ -1,9 +1,19 @@
 import { useState } from "react";
 import { lesson, slides } from "./data/lesson.js";
+import Cover from "./activities/Cover.jsx";
+import Objectives from "./activities/Objectives.jsx";
+import Discussion from "./activities/Discussion.jsx";
+
+const components = {
+  cover: Cover,
+  objectives: Objectives,
+  discussion: Discussion,
+};
 
 function App() {
   const [index, setIndex] = useState(0);
   const slide = slides[index];
+  const Slide = components[slide.type];
 
   return (
     <main>
@@ -12,7 +22,7 @@ function App() {
         {lesson.level} · {lesson.unit}
       </p>
 
-      <h2>{slide.title}</h2>
+      <Slide {...slide} />
 
       <button disabled={index === 0} onClick={() => setIndex(index - 1)}>
         Previous
